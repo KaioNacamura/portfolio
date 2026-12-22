@@ -1,0 +1,346 @@
+@import "@fontsource-variable/archivo/wdth.css";
+
+:root {
+  --fundo: #1226c9;
+  --fundo-claro: #2f49f5;
+  --texto: #f3f5ff;
+  --suave: #ccd4ff;
+  --sinal: #d9ff43;
+  --tinta: #0b1470;
+  --margem: clamp(1.25rem, 5vw, 5.5rem);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--fundo);
+}
+
+body {
+  color: var(--texto);
+  font: 400 1.125rem/1.55 "Archivo Variable", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sinal);
+  outline-offset: 4px;
+}
+
+h1,
+h2 {
+  font-stretch: 125%;
+  font-weight: 640;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+#cena {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(90% 80% at 65% 40%, var(--fundo-claro), var(--fundo) 70%);
+}
+
+.pular {
+  position: fixed;
+  left: 1rem;
+  top: -5rem;
+  z-index: 3;
+  padding: 0.75rem 1rem;
+  background: var(--sinal);
+  color: var(--tinta);
+}
+
+.pular:focus {
+  top: 1rem;
+}
+
+.topo {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  height: 4.5rem;
+  padding-inline: var(--margem);
+  background: linear-gradient(var(--fundo), transparent);
+}
+
+.topo a {
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.topo nav {
+  display: flex;
+  gap: clamp(1rem, 2.5vw, 2.25rem);
+}
+
+.topo nav a {
+  padding-block: 0.6rem;
+  color: var(--suave);
+  transition: color 0.2s;
+}
+
+.topo nav a:hover,
+.topo nav a[aria-current] {
+  color: var(--texto);
+}
+
+.marca {
+  font-weight: 620;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.rolou .marca,
+.marca:focus-visible {
+  opacity: 1;
+}
+
+.abertura,
+.projeto,
+.contato {
+  min-height: 100dvh;
+  padding: 6rem var(--margem) clamp(2.5rem, 7vh, 5rem);
+}
+
+.abertura {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 1.75rem;
+}
+
+.abertura h1 {
+  font-size: clamp(3.4rem, 11.2vw, 11.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  margin-left: -0.05em;
+}
+
+.abertura p {
+  max-width: 34ch;
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  line-height: 1.4;
+}
+
+.botao {
+  display: inline-block;
+  padding: 0.95rem 1.6rem;
+  background: var(--sinal);
+  color: var(--tinta);
+  font-weight: 640;
+  text-decoration: none;
+  white-space: nowrap;
+  /* canto cortado: a mesma forma em todo botão da página */
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.8rem), calc(100% - 0.8rem) 100%, 0 100%);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.botao:hover {
+  background: var(--texto);
+}
+
+.botao:active {
+  transform: translateY(2px);
+}
+
+/* O recorte esconderia o contorno de foco. */
+.botao:focus-visible {
+  clip-path: none;
+}
+
+.projeto {
+  display: grid;
+  align-items: center;
+  min-height: 115dvh;
+}
+
+.projeto > div {
+  max-width: 35rem;
+  display: grid;
+  justify-items: start;
+  gap: 1.4rem;
+}
+
+.projeto.direita > div {
+  justify-self: end;
+  width: min(35rem, 44vw);
+}
+
+.projeto h2 {
+  font-size: clamp(2.3rem, 4.6vw, 4.6rem);
+}
+
+.projeto p {
+  max-width: 32ch;
+  font-size: clamp(1.1rem, 1.45vw, 1.35rem);
+  line-height: 1.45;
+}
+
+.projeto .feito {
+  color: var(--suave);
+  font-size: 1rem;
+}
+
+.trajetoria {
+  padding: 9rem var(--margem) 7rem;
+  display: grid;
+  gap: 4rem;
+}
+
+.trajetoria h2,
+.contato h2 {
+  font-size: clamp(2.6rem, 6.6vw, 6.8rem);
+}
+
+.trajetoria ol {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+}
+
+.trajetoria li {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.trajetoria h3 {
+  font-size: 1.35rem;
+  font-weight: 620;
+  line-height: 1.15;
+}
+
+.trajetoria .agora h3 {
+  font-size: clamp(2rem, 3.4vw, 3.3rem);
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+}
+
+.trajetoria li p {
+  max-width: 34ch;
+}
+
+.trajetoria time {
+  color: var(--suave);
+  font-size: 1rem;
+}
+
+.trajetoria .agora time {
+  color: var(--sinal);
+}
+
+.ferramentas {
+  max-width: 48ch;
+  font-size: clamp(1.2rem, 1.9vw, 1.7rem);
+  line-height: 1.4;
+}
+
+.contato {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 2rem;
+}
+
+.email {
+  color: var(--sinal);
+  font-size: clamp(1.45rem, 3.6vw, 3.4rem);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-decoration-thickness: 2px;
+}
+
+.email:hover {
+  color: var(--texto);
+}
+
+.redes {
+  display: flex;
+  gap: 2rem;
+}
+
+/* O texto entra junto com a forma da seção. */
+@media (prefers-reduced-motion: no-preference) {
+  .animado [data-forma] > * {
+    opacity: 0;
+    translate: 0 2.5rem;
+    transition: opacity 0.7s, translate 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .animado [data-forma].visto > * {
+    opacity: 1;
+    translate: none;
+  }
+
+  .animado .abertura > :nth-child(2) {
+    transition-delay: 0.12s;
+  }
+
+  .animado .abertura > :nth-child(3) {
+    transition-delay: 0.22s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* No celular a forma fica em cima e o texto embaixo. */
+@media (max-width: 760px) {
+  .marca {
+    display: none;
+  }
+
+  .topo nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .projeto {
+    align-items: end;
+    min-height: 105dvh;
+    padding-bottom: 5rem;
+  }
+
+  .projeto.direita > div {
+    justify-self: start;
+    width: auto;
+  }
+
+  .trajetoria ol {
+    grid-template-columns: 1fr;
+    gap: 2.75rem;
+  }
+
+  /* Reserva o fim da seção para a onda, sem texto em cima. */
+  .trajetoria {
+    padding-bottom: 45dvh;
+  }
+}
