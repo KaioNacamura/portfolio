@@ -101,7 +101,7 @@ export function criarCena(canvas, { parado }) {
 
   function lugar() {
     const meia = Math.tan((camera.fov * Math.PI) / 360) * camera.position.z;
-    const largo = camera.aspect > 1.05;
+    const largo = innerWidth > 760; // mesmo corte do CSS
     const pose = POSES[forma];
     const aberto = forma === "plano";
     const largura = meia * camera.aspect;
