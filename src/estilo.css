@@ -312,8 +312,8 @@ h2 {
   }
 }
 
-/* No celular a forma fica em cima e o texto embaixo. */
-@media (max-width: 760px) {
+/* Em tela estreita ou em pé a forma fica em cima e o texto embaixo. */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
   .marca {
     display: none;
   }

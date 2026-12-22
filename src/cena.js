@@ -26,6 +26,9 @@ const POSES = {
 
 const DISTANCIA = 9;
 
+// O mesmo corte do CSS: tela estreita ou em pé.
+const ESTREITA = matchMedia("(max-width: 760px), (max-aspect-ratio: 1/1)");
+
 const VERTICE = `
   attribute float semente;
   uniform float tamanho;
@@ -101,7 +104,7 @@ export function criarCena(canvas, { parado }) {
 
   function lugar() {
     const meia = Math.tan((camera.fov * Math.PI) / 360) * camera.position.z;
-    const largo = innerWidth > 760; // mesmo corte do CSS
+    const largo = !ESTREITA.matches;
     const pose = POSES[forma];
     const aberto = forma === "plano";
     const largura = meia * camera.aspect;
