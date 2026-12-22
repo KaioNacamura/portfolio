@@ -1,5 +1,7 @@
 # portfolio
 
+No ar em https://kaionacamura.github.io/portfolio/
+
 Minha página de apresentação. Dezoito mil pontos formam um desenho para cada projeto e se remontam conforme a página rola.
 
 ## Rodando
@@ -11,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-`npm run build` gera a versão final em `dist/`, pronta para qualquer hospedagem estática.
+`npm run build` gera a versão final em `dist/`, pronta para qualquer hospedagem estática. A página no ar é o conteúdo dessa pasta no branch `gh-pages`.
 
 ## Como funciona
 
