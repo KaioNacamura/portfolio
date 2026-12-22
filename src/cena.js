@@ -126,7 +126,7 @@ export function criarCena(canvas, { parado }) {
   }
 
   function desenhar(agora) {
-    const passo = Math.min((agora - anterior) / 1000, 0.05);
+    const passo = Math.min((agora - anterior) / 1000, 0.5);
     anterior = agora;
     tempo += passo;
     desdeTroca += passo;
@@ -137,7 +137,7 @@ export function criarCena(canvas, { parado }) {
     for (let i = 0; i < total; i++) {
       const k = 1 - Math.exp(-passo * (1.6 + semente[i] * 4.5));
       const j = i * 3;
-      const onda = solto * passo * 1.4;
+      const onda = solto * Math.min(passo, 0.05) * 1.4;
       pontos[j] += (alvo[j] - pontos[j]) * k + Math.sin(pontos[j + 1] * 5 + semente[i] * 6) * onda;
       pontos[j + 1] += (alvo[j + 1] - pontos[j + 1]) * k + Math.cos(pontos[j] * 5 + semente[i] * 6) * onda;
       pontos[j + 2] += (alvo[j + 2] - pontos[j + 2]) * k;
